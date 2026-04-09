@@ -1,0 +1,5 @@
+conversation_id,customer_message,agent_response,resolution_status
+1,Login not working,Reset password,Resolved
+2,Payment failed,Refund in 3 days,Resolved
+3,Order delayed,Will arrive soon,Pending
+4,App crash,Reinstall app,Resolved

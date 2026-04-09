@@ -14,7 +14,13 @@ class IssueExtractor:
         issues = [pair['issue'] for pair in conversation_pairs]
         
         if len(issues) < 2:
-            return conversation_pairs
+            return [{
+                'cluster_id': 0,
+                'issue': pair['raw_issue'],
+                'solutions': [pair['raw_solution']],
+                'frequency': 1,
+                'conversation_ids': [pair['conversation_id']]
+            } for pair in conversation_pairs]
         
         # Vectorize issues
         tfidf_matrix = self.vectorizer.fit_transform(issues)

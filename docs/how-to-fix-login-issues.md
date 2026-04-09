@@ -3,24 +3,24 @@
 **Category:** Login & Authentication  
 **Tags:** login, password, security  
 **Last Updated:** 2026-04-09  
-**Frequency:** 3 occurrences  
+**Frequency:** 2 occurrences  
 
 ## Problem Description
 
-Login issue again - password reset not working
+Login not working
 
 ## Solution
 
-Please try resetting your password using the 'Forgot Password' link. If that doesn't work, clear your browser cache.
+Reset password
 
 ## Related Conversations
 
-This article is based on 3 resolved customer conversations.
+This article is based on 2 resolved customer conversations.
 
 ## Additional Notes
 
-- **Search Keywords:** security, issue, again, password, login
-- **Conversation IDs:** 1, 4, 8
+- **Search Keywords:** working, login, password, security
+- **Conversation IDs:** 1, 2
 
 ---
 

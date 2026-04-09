@@ -22,8 +22,15 @@ class ConversationAnalyzer:
     def load_conversations(self, file_path: str) -> pd.DataFrame:
         """Load conversations from CSV file."""
         df = pd.read_csv(file_path)
+        
+        # Check if required columns exist
+        required_columns = ['conversation_id', 'customer_message', 'agent_response', 'resolution_status']
+        missing_columns = [col for col in required_columns if col not in df.columns]
+        if missing_columns:
+            raise ValueError(f"CSV file is missing required columns: {', '.join(missing_columns)}")
+        
         # Filter only resolved conversations
-        df = df[df['resolution_status'] == 'resolved']
+        df = df[df['resolution_status'].str.lower().str.strip() == 'resolved']
         return df
     
     def preprocess_text(self, text: str) -> str:

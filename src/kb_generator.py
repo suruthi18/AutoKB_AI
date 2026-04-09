@@ -64,7 +64,12 @@ class KBGenerator:
     def get_stats(self) -> Dict:
         """Get statistics about generated articles."""
         if not self.generated_articles:
-            return {}
+            return {
+                'total_articles': 0,
+                'categories': {},
+                'total_conversations_processed': 0,
+                'avg_frequency_per_article': 0
+            }
         
         categories = {}
         total_frequency = 0

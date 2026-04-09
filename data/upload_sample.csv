@@ -1,0 +1,11 @@
+conversation_id,customer_message,agent_response,resolution_status
+1,Login not working,Please reset your password and try again,resolved
+2,Payment failed,Your refund has been issued within 3 business days,resolved
+3,Order delayed,We have updated the shipping estimate,resolved
+4,App crash on startup,Please reinstall the app and restart your device,resolved
+5,Unable to upload file,Try using a smaller file size and supported format,resolved
+6,Search returns no results,Use different keywords and check spelling,resolved
+7,Can't find account settings,Account settings are under your profile menu,resolved
+8,Password reset email not received,Check your spam folder and request another reset,resolved
+9,Invoice not available,Your invoice is emailed after payment confirmation,resolved
+10,Subscription not activating,Please sign out and sign back in to refresh your account,resolved

@@ -24,6 +24,11 @@ def main():
                     os.makedirs("data", exist_ok=True)
                     with open(temp_path, 'wb') as f:
                         f.write(data_file.getvalue())
+                    
+                    # Debug: check if file was saved correctly
+                    df_check = pd.read_csv(temp_path)
+                    st.info(f"Uploaded file has columns: {df_check.columns.tolist()}")
+                    
                     issues = generator.process_conversations(temp_path)
                 else:
                     # Use sample data
@@ -34,20 +39,21 @@ def main():
                 
                 # Display stats
                 stats = generator.get_stats()
-                col1, col2, col3 = st.columns(3)
-                with col1:
-                    st.metric("Total Articles", stats['total_articles'])
-                with col2:
-                    st.metric("Conversations Processed", stats['total_conversations_processed'])
-                with col3:
-                    st.metric("Avg Cases per Article", f"{stats['avg_frequency_per_article']:.1f}")
-                
-                # Category distribution
-                if stats['categories']:
-                    fig = px.pie(values=list(stats['categories'].values()), 
-                               names=list(stats['categories'].keys()),
-                               title="Articles by Category")
-                    st.plotly_chart(fig)
+                if stats and 'total_articles' in stats:
+                    col1, col2, col3 = st.columns(3)
+                    with col1:
+                        st.metric("Total Articles", stats['total_articles'])
+                    with col2:
+                        st.metric("Conversations Processed", stats['total_conversations_processed'])
+                    with col3:
+                        st.metric("Avg Cases per Article", f"{stats['avg_frequency_per_article']:.1f}")
+                    
+                    # Category distribution
+                    if stats.get('categories'):
+                        fig = px.pie(values=list(stats['categories'].values()), 
+                                   names=list(stats['categories'].keys()),
+                                   title="Articles by Category")
+                        st.plotly_chart(fig)
                 
                 # Show generated articles
                 st.header("Generated Articles")
@@ -67,6 +73,7 @@ def main():
                 
             except Exception as e:
                 st.error(f"Error generating articles: {str(e)}")
+                st.info("Please ensure your CSV file has these columns: conversation_id, customer_message, agent_response, resolution_status")
     
     # Sample data preview
     st.header("Sample Data Preview")
