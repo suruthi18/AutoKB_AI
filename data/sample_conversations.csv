@@ -1,0 +1,11 @@
+conversation_id,customer_message,agent_response,resolution_status
+1,"My login isn't working. I keep getting an error message.","Please try resetting your password using the 'Forgot Password' link. If that doesn't work, clear your browser cache.","resolved"
+2,"The app crashes when I try to upload a file.","This is a known issue with large files. Please ensure your file is under 10MB and try again. We've updated the system to handle larger files.","resolved"
+3,"I can't find the settings menu.","The settings menu is located in the top-right corner under the user icon. Click on your profile picture to access it.","resolved"
+4,"Login issue again - password reset not working","Please check your email for the reset link. If it's not there, try the reset again or contact support directly.","resolved"
+5,"App crashes on upload","We've identified the issue. Please update to the latest version of the app from the app store.","resolved"
+6,"How do I change my email address?","Go to settings > account > change email. You'll need to verify the new email.","resolved"
+7,"The search function isn't returning results.","Try using different keywords or check your spelling. The search is case-sensitive.","resolved"
+8,"I forgot my password","Use the forgot password link on the login page.","resolved"
+9,"File upload fails","Ensure the file format is supported (PDF, DOC, JPG). If it persists, try a different browser.","resolved"
+10,"Can't access my account","Please verify your email and try logging in again. If locked out, wait 30 minutes.","resolved"
